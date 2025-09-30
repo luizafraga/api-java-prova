@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Cadastro de produtos</h1>
+
+<!-- Criar usuário -->
+<h2>Criar</h2>
+<input type="text" id="nome" placeholder="Nome">
+<input type="number" id="preco" placeholder="Preco">
+<button onclick="criar()">Salvar</button>
+
+<hr>
+
+<!-- Buscar produto -->
+<h2>Buscar</h2>
+<input type="number" id="buscarId" placeholder="Id">
+<button onclick="buscar()">Buscar</button>
+<pre id="resultadoBuscar"></pre>
+
+<hr>
+
+<!-- Deletar produto -->
+<h2>Deletar</h2>
+<input type="number" id="deletarId" placeholder="Id">
+<button onclick="deletar()">Deletar</button>
+
+<hr>
+
+<!-- Atualizar produto -->
+<h2>Atualizar</h2>
+<input type="number" id="id" placeholder="ID">
+<input type="text" id="novoNome" placeholder="Novo Nome">
+<input type="number" id="novoPreco" placeholder="Novo Preco">
+<button onclick="atualizar()">Atualizar</button>
+
+<script>
+    const api = "http://localhost:8080/usuario";
+
+    // Criar produto
+    async function criar() {
+      try {
+        const resp = await fetch(api, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nome: document.getElementById("nome").value,
+            preco: document.getElementById("preco").value
+          })
+        });
+
+        if (!resp.ok) {
+          const erro = await resp.text();
+          throw new Error(erro);
+        }
+
+        alert("Produto criado com sucesso!");
+      } catch (err) {
+        console.error("Erro ao criar produto:", err);
+        alert("Erro ao criar produto: " + err.message);
+      }
+    }
+
+    // Buscar produto por id
+    async function buscar() {
+      try {
+        const id = document.getElementById("buscarId").value;
+        const resp = await fetch(`${api}?id=${encodeURIComponent(id)}`);
+
+        if (!resp.ok) {
+          throw new Error("Produto não encontrado!");
+        }
+
+        const data = await resp.json();
+        document.getElementById("resultadoBuscar").innerText = JSON.stringify(data, null, 2);
+      } catch (err) {
+        console.error("Erro ao buscar produto:", err);
+        document.getElementById("resultadoBuscar").innerText = err.message;
+      }
+    }
+
+    // Deletar usuário por id
+    async function deletar() {
+      try {
+        const id = document.getElementById("deletarId").value;
+        const resp = await fetch(`${api}?id=${encodeURIComponent(id)}`, {
+          method: "DELETE"
+        });
+
+        if (!resp.ok) {
+          const erro = await resp.text();
+          throw new Error(erro);
+        }
+
+        alert("Produto deletado com sucesso!");
+      } catch (err) {
+        console.error("Erro ao deletar produto:", err);
+        alert("Erro ao deletar produto: " + err.message);
+      }
+    }
+
+    // Atualizar produto por ID
+    async function atualizar() {
+      try {
+        const id = document.getElementById("id").value;
+        const resp = await fetch(`${api}?id=${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nome: document.getElementById("novoNome").value,
+            preco: document.getElementById("novoPreco").value
+          })
+        });
+
+        if (!resp.ok) {
+          const erro = await resp.text();
+          throw new Error(erro);
+        }
+
+        alert("Produto atualizado com sucesso!");
+      } catch (err) {
+        console.error("Erro ao atualizar produto:", err);
+        alert("Erro ao atualizar produto: " + err.message);
+      }
+    }
+</script>
+</body>
+</html>

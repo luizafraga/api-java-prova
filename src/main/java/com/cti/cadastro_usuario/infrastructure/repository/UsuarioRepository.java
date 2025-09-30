@@ -7,8 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
-    Optional<Usuario> findByEmail(String email);
+    Optional<Usuario> findById(Integer id);
 
     @Transactional
-    void deleteByEmail(String email);
+    void deleteById(Integer id);
 }

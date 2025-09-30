@@ -12,27 +12,27 @@ public class UsuarioService {
         this.repository = repository;
     }
 
-    public void salvarUsuario(Usuario usuario){
-        repository.saveAndFlush(usuario);
+    public void salvarProduto(Usuario produto){
+        repository.saveAndFlush(produto);
     }
 
-    public Usuario buscarUsuarioPorEmail(String email){
-        return repository.findByEmail(email).orElseThrow(
-                () -> new RuntimeException("Email não encontrado")
+    public Usuario buscarProdutoPorId(Integer id){
+        return repository.findById(id).orElseThrow(
+                () -> new RuntimeException("Id não encontrado")
         );
     }
 
-    public void deletarUsuarioPorEmail(String email){
-        repository.deleteByEmail(email);
+    public void deletarProdutoPorId(Integer id){
+        repository.deleteById(id);
     }
 
-    public void atualizarUsuarioPorId(Integer id, Usuario usuario){
+    public void atualizarProdutoPorId(Integer id, Usuario produto){
         Usuario usuarioEntity = repository.findById(id).orElseThrow(() ->
                 new RuntimeException("Usuario não encontrado"));
         Usuario usuarioAtualizado = Usuario.builder()
-                .email(usuario.getEmail() != null ? usuario.getEmail() :
-                        usuarioEntity.getEmail())
-                .nome(usuario.getNome() != null ? usuario.getNome() :
+                .preco(produto.getPreco() != null ? produto.getPreco() :
+                        usuarioEntity.getPreco())
+                .nome(produto.getNome() != null ? produto.getNome() :
                         usuarioEntity.getNome())
                 .id(usuarioEntity.getId())
                 .build();
